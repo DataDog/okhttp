@@ -549,7 +549,7 @@ public final class Http2Connection implements Closeable {
         writer.windowUpdate(0, windowSize - Settings.DEFAULT_INITIAL_WINDOW_SIZE);
       }
     }
-    new Thread(readerRunnable).start(); // Not a daemon thread.
+    Util.threadFactory("OkHttp " + hostname, true).newThread(readerRunnable).start();
   }
 
   /** Merges {@code settings} into this peer's settings and sends them to the remote peer. */
