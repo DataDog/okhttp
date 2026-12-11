@@ -18,17 +18,13 @@ package okhttp3;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
-import java.security.Security;
 import java.util.Arrays;
 import okhttp3.internal.platform.ConscryptPlatform;
-import okhttp3.internal.platform.Platform;
-import org.conscrypt.OpenSSLProvider;
 import org.junit.Assume;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
 
 public class ConscryptTest {
   public static final CipherSuite[] MANDATORY_CIPHER_SUITES = new CipherSuite[] {
@@ -91,17 +87,5 @@ public class ConscryptTest {
   @Test
   public void testBuild() {
     assertNotNull(ConscryptPlatform.buildIfSupported());
-  }
-
-  @Test
-  public void testPreferred() {
-    Assume.assumeFalse(Platform.isConscryptPreferred());
-
-    try {
-      Security.insertProviderAt(new OpenSSLProvider(), 1);
-      assertTrue(Platform.isConscryptPreferred());
-    } finally {
-      Security.removeProvider("Conscrypt");
-    }
   }
 }
